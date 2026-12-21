@@ -81,6 +81,7 @@ footer{text-align:center;color:#777;padding:35px 10px}
 <button onclick="showPage('create',this)">Create</button>
 <button onclick="showPage('profile',this)">Profile</button>
 <button onclick="showPage('upload',this)">Upload</button>
+<button onclick="showPage('feed',this)">Video Feed</button>
 </nav>
 
 <main>
@@ -139,6 +140,16 @@ footer{text-align:center;color:#777;padding:35px 10px}
     <video id="videoPreview" controls
       style="width:100%;display:none;margin-top:15px">
     </video>
+  </div>
+</section>
+<section id="feed">
+  <h2>CHALLENGO Video Feed</h2>
+  <div id="videoFeed">
+    <div class="card">
+      <h3>Welcome to CHALLENGO</h3>
+      <p>Watch, Create and Share Videos!</p>
+      <p>❤️ Like | 💬 Comment | 🔗 Share</p>
+    </div>
   </div>
 </section>
  
@@ -266,6 +277,32 @@ function uploadVideo() {
   status.innerText = "Video preview ready!";
   }
 
+function addVideoToFeed(title, videoURL) {
+  const feed = document.getElementById("videoFeed");
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const video = document.createElement("video");
+  video.src = videoURL;
+  video.controls = true;
+  video.style.width = "100%";
+
+  const like = document.createElement("button");
+  like.className = "action";
+  like.textContent = "❤️ Like";
+
+  like.onclick = function() {
+    like.textContent = "❤️ Liked";
+  };
+
+  card.append(heading, video, like);
+  feed.prepend(card);
+}
+ 
 </script>
 </body>
 </html>

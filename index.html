@@ -80,6 +80,7 @@ footer{text-align:center;color:#777;padding:35px 10px}
 <button onclick="showPage('challenges',this)">Challenges</button>
 <button onclick="showPage('create',this)">Create</button>
 <button onclick="showPage('profile',this)">Profile</button>
+<button onclick="showPage('upload',this)">Upload</button>
 </nav>
 
 <main>
@@ -121,7 +122,26 @@ footer{text-align:center;color:#777;padding:35px 10px}
 <div id="joinedList"></div>
 </div>
 </section>
+<section id="upload">
+  <h2>Upload Your Video</h2>
+  <div class="card">
+    <label>Video Title</label>
+    <input id="videoTitle" type="text" placeholder="Enter video title">
 
+    <label>Select Video</label>
+    <input id="videoFile" type="file" accept="video/*">
+
+    <button class="action" onclick="uploadVideo()">
+      Upload Video
+    </button>
+
+    <p id="uploadStatus" class="info"></p>
+    <video id="videoPreview" controls
+      style="width:100%;display:none;margin-top:15px">
+    </video>
+  </div>
+</section>
+ 
 </main>
 
 <footer>© 2026 CHALLENGO | Challenge. Create. Connect.</footer>
@@ -225,6 +245,27 @@ if(savedName){
 }
 
 render();
+function uploadVideo() {
+  const title = document.getElementById("videoTitle").value.trim();
+  const file = document.getElementById("videoFile").files[0];
+  const status = document.getElementById("uploadStatus");
+  const preview = document.getElementById("videoPreview");
+
+  if (!title || !file) {
+    status.innerText = "Please enter title and select a video.";
+    return;
+  }
+
+  if (!file.type.startsWith("video/")) {
+    status.innerText = "Please select a valid video.";
+    return;
+  }
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+  status.innerText = "Video preview ready!";
+  }
+
 </script>
 </body>
 </html>

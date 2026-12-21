@@ -5,37 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHALLENGO</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#090909;color:white;font-family:Arial,sans-serif}
-header{padding:20px;background:#111;border-bottom:1px solid #b99745}
-.logo{color:#e8c45b;font-size:27px;font-weight:bold}
-.logo span{color:white}
-nav{display:flex;justify-content:space-around;padding:15px 5px;background:#151515;position:sticky;top:0}
-nav button{background:none;color:#ddd;border:0;font-size:13px}
-nav button.active{color:#e8c45b}
-.container{padding:18px;max-width:700px;margin:auto}
-.hero{padding:25px 20px;background:linear-gradient(135deg,#30240b,#111);border:1px solid #a98735;border-radius:15px;margin-bottom:22px}
-.hero h1{font-size:27px;color:#f3d477;margin-bottom:10px}
-.hero p{color:#ccc;line-height:1.5}
-.gold{background:#d7ad45;color:#111;border:0;padding:11px 18px;border-radius:8px;font-weight:bold;margin-top:15px}
-h2{font-size:20px;margin:22px 0 14px}
-.card{background:#171717;border:1px solid #34302a;padding:17px;border-radius:13px;margin-bottom:13px}
-.card h3{color:#e8c45b;margin-bottom:9px}
-.card p{color:#bbb;font-size:14px;line-height:1.6}
-.info{display:flex;justify-content:space-between;color:#aaa;font-size:12px;margin-top:13px}
-.join{background:#d7ad45;border:0;padding:9px 17px;border-radius:7px;font-weight:bold;margin-top:14px}
-input,textarea{width:100%;padding:13px;background:#222;color:white;border:1px solid #555;border-radius:8px;margin:8px 0}
-button{cursor:pointer}
-.page{display:none}
-.page.show{display:block}
-footer{text-align:center;padding:30px;color:#777;font-size:12px}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b090b;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#151215;
+ padding:25px;
+ border-bottom:2px solid #d9b344;
+}
+header h1{color:#e5bf50;margin:0;font-size:32px}
+header p{color:#aaa;margin-bottom:0}
+nav{
+ display:flex;
+ justify-content:space-around;
+ background:#191619;
+ padding:18px 5px;
+ position:sticky;top:0;
+}
+nav button{
+ background:none;border:0;color:white;
+ font-size:15px;cursor:pointer;
+}
+nav button.active{color:#e5bf50}
+main{padding:25px 18px;max-width:750px;margin:auto}
+section{display:none}
+section.active{display:block}
+h2{font-size:26px}
+.card{
+ background:#191719;
+ border:1px solid #383438;
+ border-radius:18px;
+ padding:22px;
+ margin:18px 0;
+}
+.card h3{color:#e5bf50;font-size:22px}
+button.action{
+ background:#dfb847;
+ color:#111;
+ border:0;
+ padding:14px 22px;
+ border-radius:10px;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+}
+input,textarea{
+ width:100%;
+ padding:16px;
+ margin:10px 0 18px;
+ border-radius:10px;
+ border:1px solid #555;
+ background:#242124;
+ color:white;
+ font-size:16px;
+}
+textarea{min-height:110px}
+.info{color:#aaa}
+footer{text-align:center;color:#777;padding:35px 10px}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">CHALLENGO<span>.</span></div>
-<p style="color:#aaa;margin-top:6px">Challenge. Create. Connect.</p>
+<h1>CHALLENGO.</h1>
+<p>Challenge. Create. Connect.</p>
 </header>
 
 <nav>
@@ -45,41 +82,43 @@ footer{text-align:center;padding:30px;color:#777;font-size:12px}
 <button onclick="showPage('profile',this)">Profile</button>
 </nav>
 
-<main class="container">
+<main>
 
-<section id="home" class="page show">
-<div class="hero">
-<h1>Welcome to CHALLENGO</h1>
+<section id="home" class="active">
+<div class="card">
+<h2 style="color:#e5bf50">Welcome to CHALLENGO</h2>
 <p>Discover challenges, share creativity and connect with people around the world.</p>
-<button class="gold" onclick="showPage('challenges')">Explore Challenges</button>
+<button class="action" onclick="showPage('challenges')">Explore Challenges</button>
 </div>
 <h2>Popular Challenges</h2>
 <div id="homeList"></div>
 </section>
 
-<section id="challenges" class="page">
+<section id="challenges">
 <h2>Explore Challenges</h2>
 <div id="challengeList"></div>
 </section>
 
-<section id="create" class="page">
+<section id="create">
 <h2>Create a Challenge</h2>
 <div class="card">
-<p>Challenge title</p>
+<label>Challenge title</label>
 <input id="title" placeholder="Enter challenge title">
-<p>Description</p>
+<label>Description</label>
 <textarea id="description" placeholder="Describe your challenge"></textarea>
-<button class="gold" onclick="createChallenge()">Publish Challenge</button>
+<button class="action" onclick="createChallenge()">Publish Challenge</button>
 </div>
 </section>
 
-<section id="profile" class="page">
+<section id="profile">
 <h2>My Profile</h2>
 <div class="card">
 <h3>CHALLENGO Member</h3>
-<p>Welcome to your profile!</p>
-<p id="joinedCount">Joined challenges: 0</p>
-<p style="margin-top:10px">Your challenge activity will appear here.</p>
+<input id="username" placeholder="Enter your name">
+<button class="action" onclick="saveName()">Save Profile</button>
+<p id="welcome">Welcome to your profile!</p>
+<h3>Joined Challenges</h3>
+<div id="joinedList"></div>
 </div>
 </section>
 
@@ -88,55 +127,101 @@ footer{text-align:center;padding:30px;color:#777;font-size:12px}
 <footer>© 2026 CHALLENGO | Challenge. Create. Connect.</footer>
 
 <script>
-let challenges=[
-{title:"Creative Challenge",description:"Show your creativity and share your ideas.",members:12},
-{title:"Photography Challenge",description:"Capture a creative moment through photography.",members:24},
-{title:"Gaming Challenge",description:"Share your gaming skills and achievements.",members:18}
+let challenges=JSON.parse(localStorage.getItem("challenges")) || [
+{id:1,title:"Creative Challenge",description:"Show your creativity and share your ideas.",members:12},
+{id:2,title:"Photography Challenge",description:"Capture a creative moment through photography.",members:24},
+{id:3,title:"Gaming Challenge",description:"Show your gaming skills.",members:18}
 ];
 
-let joined=0;
+let joined=JSON.parse(localStorage.getItem("joined")) || [];
 
-function render(){
-let html=challenges.map((c,i)=>`
-<div class="card">
-<h3>${escapeHTML(c.title)}</h3>
-<p>${escapeHTML(c.description)}</p>
-<div class="info"><span>👥 ${c.members} participants</span><span>🌟 Open</span></div>
-<button class="join" onclick="joinChallenge(${i})">Join Challenge</button>
-</div>`).join("");
-document.getElementById("challengeList").innerHTML=html;
-document.getElementById("homeList").innerHTML=html;
-document.getElementById("joinedCount").innerText="Joined challenges: "+joined;
-}
-
-function escapeHTML(s){
-return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){
+ localStorage.setItem("challenges",JSON.stringify(challenges));
+ localStorage.setItem("joined",JSON.stringify(joined));
 }
 
 function showPage(id,btn){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));
-document.getElementById(id).classList.add("show");
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-if(btn)btn.classList.add("active");
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ render();
 }
 
-function joinChallenge(i){
-joined++;
-challenges[i].members++;
-render();
-alert("You joined: "+challenges[i].title);
+function render(){
+ let html="";
+ challenges.forEach(c=>{
+ html+=`
+ <div class="card">
+ <h3>${escapeHTML(c.title)}</h3>
+ <p>${escapeHTML(c.description)}</p>
+ <p class="info">👥 ${c.members} participants &nbsp; ⭐ Open</p>
+ <button class="action" onclick="joinChallenge(${c.id})">
+ ${joined.includes(c.id)?"Joined ✓":"Join Challenge"}
+ </button>
+ </div>`;
+ });
+ document.getElementById("challengeList").innerHTML=html;
+ document.getElementById("homeList").innerHTML=html;
+ document.getElementById("joinedList").innerHTML=
+ joined.map(id=>{
+ let c=challenges.find(x=>x.id===id);
+ return c?`<p>✓ ${escapeHTML(c.title)}</p>`:"";
+ }).join("") || "<p class='info'>No challenges joined yet.</p>";
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function joinChallenge(id){
+ if(joined.includes(id)){
+ alert("You already joined this challenge!");
+ return;
+ }
+ joined.push(id);
+ let c=challenges.find(x=>x.id===id);
+ if(c)c.members++;
+ save();
+ render();
+ alert("Challenge joined successfully!");
 }
 
 function createChallenge(){
-let title=document.getElementById("title").value.trim();
-let description=document.getElementById("description").value.trim();
-if(!title||!description){alert("Please enter title and description");return;}
-challenges.unshift({title,description,members:1});
-document.getElementById("title").value="";
-document.getElementById("description").value="";
-render();
-alert("Challenge created!");
-showPage("challenges");
+ let title=document.getElementById("title").value.trim();
+ let description=document.getElementById("description").value.trim();
+ if(!title||!description){
+ alert("Please fill in all fields.");
+ return;
+ }
+ challenges.unshift({
+ id:Date.now(),
+ title:title,
+ description:description,
+ members:1
+ });
+ save();
+ document.getElementById("title").value="";
+ document.getElementById("description").value="";
+ render();
+ alert("Challenge published!");
+ showPage("challenges");
+}
+
+function saveName(){
+ let name=document.getElementById("username").value.trim();
+ if(!name){alert("Enter your name");return;}
+ localStorage.setItem("challengoName",name);
+ document.getElementById("welcome").innerText="Welcome, "+name+"!";
+}
+
+let savedName=localStorage.getItem("challengoName");
+if(savedName){
+ document.getElementById("username").value=savedName;
+ document.getElementById("welcome").innerText="Welcome, "+savedName+"!";
 }
 
 render();

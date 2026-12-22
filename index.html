@@ -275,7 +275,8 @@ function uploadVideo() {
   preview.src = URL.createObjectURL(file);
   preview.style.display = "block";
   status.innerText = "Video preview ready!";
-  }
+ addVideoToFeed(title, preview.src); 
+}
 
 function addVideoToFeed(title, videoURL) {
   const feed = document.getElementById("videoFeed");

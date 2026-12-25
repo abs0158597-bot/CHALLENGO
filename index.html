@@ -66,10 +66,76 @@ input,textarea{
 textarea{min-height:110px}
 .info{color:#aaa}
 footer{text-align:center;color:#777;padding:35px 10px}
+#loginPage {
+  min-height: 100vh;
+  background: #0b090b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: #191719;
+  border: 1px solid #d9b344;
+  border-radius: 20px;
+  padding: 25px;
+}
+
+.login-card h2 {
+  color: #e5bf50;
+  text-align: center;
+}
+
+.login-card input {
+  margin: 12px 0;
+}
+
+.login-card button {
+  width: 100%;
+  margin-top: 15px;
+     }
+
+body:not(.logged-in) header,
+body:not(.logged-in) nav,
+body:not(.logged-in) main,
+body:not(.logged-in) footer {
+  display: none;
+ }
 </style>
 </head>
 <body>
+<div id="loginPage">
+  <div class="login-card">
+    <h2>CHALLENGO</h2>
 
+    <h3 id="loginTitle">Sign In</h3>
+
+    <input id="loginEmail" type="email"
+      placeholder="Enter your email">
+
+    <input id="loginPassword" type="password"
+      placeholder="Enter your password">
+
+    <label>
+      <input id="rememberMe" type="checkbox">
+      Remember Me
+    </label>
+
+    <button class="action" onclick="loginUser()">
+      Sign In
+    </button>
+
+    <button class="action" onclick="showSignup()">
+      Sign Up
+    </button>
+
+    <p onclick="forgotPassword()">Forgot Password?</p>
+    <p id="loginStatus"></p>
+  </div>
+</div>
 <header>
 <h1>CHALLENGO.</h1>
 <p>Challenge. Create. Connect.</p>

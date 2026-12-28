@@ -424,15 +424,15 @@ async function loadSavedVideos() {
 }
 
 window.addEventListener("load", loadSavedVideos);
-
- function showSignup() 
- function showLogin() {
-  document.getElementById("loginTitle").innerText = "Sign In";
-  document.getElementById("loginStatus").innerText = "";
-   }{
+function showSignup(){
   document.getElementById("loginTitle").innerText = "Sign Up";
   document.getElementById("loginStatus").innerText = "Create your new CHALLENGO account.";
-                          }
+}
+
+function showLogin(){
+  document.getElementById("loginTitle").innerText = "Sign In";
+  document.getElementById("loginStatus").innerText = "";
+}
 
 </script>
 </body>
